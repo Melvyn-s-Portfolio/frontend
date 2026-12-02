@@ -10,19 +10,25 @@ import {
   NavigationMenuList,
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu"
+import { glassVariants } from "@/components/ui/glass"
 
 const navItems = [
   { label: "Ask Me", href: "#ask-me" },
-  { label: "Experience", href: "#experience" },
   { label: "Project", href: "#projects" },
+  { label: "Experience", href: "#experience" },
   { label: "Certification", href: "#certification" },
   { label: "Contact", href: "#contact" },
 ]
 
 export function NavigationMenuDemo() {
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
-      <NavigationMenu className="w-full max-w-none justify-center rounded-none bg-white px-8 py-3">
+    <header className="fixed inset-x-4 top-4 z-50">
+      <NavigationMenu
+        className={cn(
+          glassVariants({ variant: "ios" }),
+          "w-full max-w-none justify-center rounded-full px-8 py-3"
+        )}
+      >
         <NavigationMenuList className="flex-wrap gap-4 text-black">
           {navItems.map((item) => (
             <NavigationMenuItem key={item.href}>
